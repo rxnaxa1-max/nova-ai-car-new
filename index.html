@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nova AI Car</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b0b0f;
+            color: white;
+            text-align: center;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 30px 20px 20px;
+            background: linear-gradient(180deg, #151522, #0b0b0f);
+        }
+
+        h1 {
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #aaa;
+            font-size: 16px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .card {
+            background: #19191f;
+            border-radius: 24px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+        }
+
+        .car {
+            font-size: 90px;
+            margin: 10px 0 20px;
+        }
+
+        .state {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .status {
+            color: #aaa;
+            min-height: 24px;
+            margin-top: 10px;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        button {
+            border: none;
+            border-radius: 18px;
+            padding: 18px 10px;
+            font-size: 17px;
+            font-weight: bold;
+            color: white;
+            background: #34343b;
+            cursor: pointer;
+            min-height: 65px;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        .forward {
+            grid-column: 2;
+        }
+
+        .left {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .stop {
+            grid-column: 2;
+            grid-row: 2;
+            background: #e7192c;
+        }
+
+        .right {
+            grid-column: 3;
+            grid-row: 2;
+        }
+
+        .backward {
+            grid-column: 2;
+            grid-row: 3;
+        }
+
+        .voice-button {
+            width: 100%;
+            background: #7138d4;
+            margin-top: 15px;
+        }
+
+        .ask-button {
+            width: 100%;
+            background: #25252c;
+            margin-top: 12px;
+        }
+
+        .voice-box {
+            margin-top: 18px;
+            background: #09090b;
+            border-radius: 15px;
+            padding: 15px;
+            color: #aaa;
+            min-height: 50px;
+        }
+
+        .features {
+            text-align: left;
+        }
+
+        .features h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .feature {
+            background: #24242b;
+            padding: 18px;
+            border-radius: 15px;
+            margin: 12px 0;
+        }
+
+        .feature h3 {
+            margin-bottom: 8px;
+        }
+
+        .feature p {
+            color: #aaa;
+            line-height: 1.5;
+        }
+
+        footer {
+            color: #777;
+            padding: 30px 10px;
+            font-size: 14px;
+        }
+
+        .online {
+            color: #35d07f;
+        }
+
+        .offline {
+            color: #ff5c5c;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚗 Nova AI Car</h1>
+    <div class="subtitle">Intelligent Voice-Controlled Vehicle</div>
+</header>
+
+<div class="container">
+
+    <!-- CAR STATUS -->
+    <section class="card">
+
+        <div class="car">🚗</div>
+
+        <div id="state" class="state">
+            STATE: STOP
+        </div>
+
+        <div id="status" class="status">
+            Nova is ready.
+        </div>
+
+        <!-- MOVEMENT CONTROLS -->
+        <div class="controls">
+
+            <button class="forward" onclick="moveCar('FORWARD')">
+                ⬆️ FORWARD
+            </button>
+
+            <button class="left" onclick="moveCar('LEFT')">
+                ⬅️ LEFT
+            </button>
+
+            <button class="stop" onclick="moveCar('STOP')">
+                ⛔ STOP
+            </button>
+
+            <button class="right" onclick="moveCar('RIGHT')">
+                ➡️ RIGHT
+            </button>
+
+            <button class="backward" onclick="moveCar('BACKWARD')">
+                ⬇️ BACKWARD
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- VOICE -->
+    <section class="card">
+
+        <h2>🎙️ Nova Voice</h2>
+
+        <button class="voice-button" onclick="talkToNova()">
+            🔊 TALK TO NOVA
+        </button>
+
+        <button class="ask-button" onclick="startListening()">
+            🎤 ASK NOVA
+        </button>
+
+        <div id="voiceStatus" class="voice-box">
+            Voice ready.
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="card features">
+
+        <h2>✨ Nova Features</h2>
+
+        <div class="feature">
+            <h3>🧠 AI Assistant</h3>
+            <p>
+                Nova can respond to voice commands and provide
+                information through the browser.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>🎙️ Voice Control</h3>
+            <p>
+                Speak commands to Nova using Chrome's voice recognition
+                when browser permissions are available.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>⚡ Smart Energy</h3>
+            <p>
+                Modern electric technology focused on efficient
+                and responsible energy use.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>🛡️ Safety First</h3>
+            <p>
+                Intelligent safety features designed to help keep
+                passengers protected.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="card">
+
+        <h2>About Nova</h2>
+
+        <p style="color:#aaa; line-height:1.6; margin-top:15px;">
+            Nova AI Car is a concept for the next generation of
+            intelligent vehicles, bringing AI and automotive
+            technology together in one futuristic experience.
+        </p>
+
+    </section>
+
+</div>
+
+
+<footer>
+    © 2026 Nova AI Car. All rights reserved.
+</footer>
+
+
+<script>
+
+    /* ==============================
+       CAR MOVEMENT
+    ============================== */
+
+    function moveCar(direction) {
+
+        const state = document.getElementById("state");
+        const status = document.getElementById("status");
+
+        state.textContent = "STATE: " + direction;
+
+        if (direction === "FORWARD") {
+            status.textContent = "Nova is moving forward.";
+        }
+
+        else if (direction === "BACKWARD") {
+            status.textContent = "Nova is moving backward.";
+        }
+
+        else if (direction === "LEFT") {
+            status.textContent = "Nova is turning left.";
+        }
+
+        else if (direction === "RIGHT") {
+            status.textContent = "Nova is turning right.";
+        }
+
+        else {
+            status.textContent = "Nova has stopped.";
+        }
+
+        novaSpeak("Car " + direction.toLowerCase());
+    }
+
+
+    /* ==============================
+       NOVA SPEAKING
+    ============================== */
+
+    function novaSpeak(text) {
+
+        const voiceStatus =
+            document.getElementById("voiceStatus");
+
+        if (!("speechSynthesis" in window)) {
+
+            voiceStatus.textContent =
+                "Voice output is not supported by this browser.";
+
+            return;
+        }
+
+        speechSynthesis.cancel();
+
+        const speech =
+            new SpeechSynthesisUtterance(text);
+
+        speech.lang = "en-US";
+        speech.rate = 0.95;
+        speech.pitch = 1;
+        speech.volume = 1;
+
+        speech.onstart = function () {
+            voiceStatus.textContent =
+                "🔊 Nova is speaking...";
+        };
+
+        speech.onend = function () {
+            voiceStatus.textContent =
+                "Voice ready.";
+        };
+
+        speech.onerror = function () {
+            voiceStatus.textContent =
+                "Voice output could not start.";
+        };
+
+        speechSynthesis.speak(speech);
+    }
+
+
+    /* ==============================
+       TALK TO NOVA
+    ============================== */
+
+    function talkToNova() {
+
+        novaSpeak(
+            "Hello! I am Nova, your AI car assistant. How can I help you?"
+        );
+    }
+
+
+    /* ==============================
+       VOICE RECOGNITION
+    ============================== */
+
+    let recognition = null;
+
+    function startListening() {
+
+        const voiceStatus =
+            document.getElementById("voiceStatus");
+
+        const SpeechRecognition =
+            window.SpeechRecognition ||
+            window.webkitSpeechRecognition;
+
+        if (!SpeechRecognition) {
+
+            voiceStatus.textContent =
+                "Voice input is not supported by this Chrome browser.";
+
+            return;
+        }
+
+        recognition = new SpeechRecognition();
+
+        recognition.lang = "en-US";
+        recognition.continuous = false;
+        recognition.interimResults = false;
+
+        recognition.onstart = function () {
+
+            voiceStatus.textContent =
+                "🎤 Listening... Speak now.";
+        };
+
+        recognition.onresult = function (event) {
+
+            const command =
+                event.results[0][0].transcript
+                .toLowerCase();
+
+            voiceStatus.textContent =
+                "You said: " + command;
+
+            processCommand(command);
+        };
+
+        recognition.onerror = function (event) {
+
+            if (event.error === "not-allowed") {
+
+                voiceStatus.textContent =
+                    "🎤 Microphone permission was not allowed. Please allow microphone access in Chrome.";
+            }
+
+            else {
+
+                voiceStatus.textContent =
+                    "Voice error: " + event.error;
+            }
+        };
+
+        recognition.onend = function () {
+
+            console.log("Voice recognition ended.");
+        };
+
+        try {
+            recognition.start();
+        }
+
+        catch (error) {
+
+            voiceStatus.textContent =
+                "Could not start voice recognition.";
+        }
+    }
+
+
+    /* ==============================
+       PROCESS VOICE COMMANDS
+    ============================== */
+
+    function processCommand(command) {
+
+        if (
+            command.includes("forward") ||
+            command.includes("go ahead")
+        ) {
+            moveCar("FORWARD");
+        }
+
+        else if (
+            command.includes("backward") ||
+            command.includes("reverse")
+        ) {
+            moveCar("BACKWARD");
+        }
+
+        else if (
+            command.includes("left")
+        ) {
+            moveCar("LEFT");
+        }
+
+        else if (
+            command.includes("right")
+        ) {
+            moveCar("RIGHT");
+        }
+
+        else if (
+            command.includes("stop")
+        ) {
+            moveCar("STOP");
+        }
+
+        else if (
+            command.includes("hello") ||
+            command.includes("hi") ||
+            command.includes("nova")
+        ) {
+            novaSpeak(
+                "Hello! I am Nova. I am listening."
+            );
+        }
+
+        else {
+
+            novaSpeak(
+                "I heard you say " + command
+            );
+        }
+    }
+
+</script>
+
+</body>
+</html>
